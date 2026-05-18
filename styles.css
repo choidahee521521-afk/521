@@ -1,0 +1,386 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.15);
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --success: #10b981;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+#app {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Typography */
+h1, h2, h3, h4 { margin-top: 0; }
+h1 { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 8px; letter-spacing: -0.5px; }
+.subtitle { text-align: center; color: var(--text-secondary); margin-bottom: 32px; font-size: 1rem; }
+
+/* Views */
+.view {
+  display: none;
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.view.active {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass Card */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Guide List Items (Home) */
+.guide-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  color: inherit;
+}
+.guide-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.guide-icon {
+  font-size: 2.5rem;
+  background: rgba(255,255,255,0.1);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 14px;
+}
+.guide-content { flex: 1; }
+.guide-content h3 { margin: 0 0 6px 0; font-size: 1.2rem; }
+.guide-content p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.4; }
+
+/* Detail View Typography */
+.detail-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.detail-bg { background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px; }
+
+.section-title { font-size: 1.1rem; color: var(--accent); margin-bottom: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px;}
+.tips-list { list-style: none; padding: 0; margin: 0; }
+.tips-list li { position: relative; padding-left: 20px; margin-bottom: 12px; line-height: 1.5; font-size: 0.95rem; }
+.tips-list li::before { content: "💡"; position: absolute; left: 0; top: 2px; font-size: 0.9rem; }
+
+/* Checklists */
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+.checklist-item:last-child { border-bottom: none; padding-bottom: 0; }
+.checklist-item:first-child { padding-top: 0; }
+.check-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--text-secondary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.checklist-item.checked .check-circle {
+  background: var(--success);
+  border-color: var(--success);
+}
+.checklist-item.checked .check-circle::after { content: "✓"; color: white; font-size: 16px; font-weight: bold; }
+.checklist-item.checked .check-text { text-decoration: line-through; opacity: 0.5; }
+.check-text { flex: 1; font-size: 0.95rem; line-height: 1.4; transition: all 0.2s; }
+
+/* Messages */
+.msg-card {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.msg-card:last-child { margin-bottom: 0; }
+.msg-title { font-size: 0.85rem; color: var(--accent); font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.msg-text { font-size: 0.95rem; line-height: 1.5; margin: 0; padding-right: 60px; }
+.copy-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.05); }
+.copy-btn.copied { background: var(--success); border-color: var(--success); }
+
+/* Navigation */
+.nav-bar { display: flex; align-items: center; margin-bottom: 24px; position: relative; }
+.back-btn {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s;
+  position: absolute;
+  left: 0;
+  z-index: 10;
+}
+.back-btn:hover { background: rgba(255,255,255,0.2); transform: translateX(-2px); }
+.nav-title {
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Action Button */
+.action-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+.action-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+}
+
+/* Language Selector */
+.lang-selector {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 100;
+}
+.lang-selector select {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px top 50%;
+  background-size: 10px auto;
+  padding-right: 32px;
+}
+.lang-selector select:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+.lang-selector select option {
+  background: #1e293b;
+  color: white;
+}
+
+/* Game View Styles */
+.game-question {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+.game-option {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.game-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+.game-option.correct {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: var(--success);
+}
+.game-option.wrong {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+}
+.game-feedback {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 0.95rem;
+  display: none;
+  line-height: 1.5;
+}
+.game-feedback.show {
+  display: block;
+  animation: fadeIn 0.3s;
+}
+
+/* Chatbot UI Styles */
+.chat-view {
+  background: #b2c7d9;
+  border-radius: 20px;
+  overflow: hidden;
+  display: none; /* Initially hidden */
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  box-sizing: border-box;
+}
+.chat-view.active {
+  display: flex;
+}
+.chat-header {
+  background: #b2c7d9;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  color: #333;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.chat-back-btn {
+  background: none;
+  border: none;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  padding: 0;
+  margin-right: 12px;
+}
+.chat-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #b2c7d9;
+}
+.chat-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  position: relative;
+  word-break: break-word;
+  color: #000;
+  animation: fadeIn 0.3s;
+}
+.chat-bot {
+  align-self: flex-start;
+  background: #ffffff;
+  border-top-left-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.chat-user {
+  align-self: flex-end;
+  background: #fee500;
+  border-top-right-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.chat-footer {
+  background: white;
+  padding: 16px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chat-choice-btn {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 0.95rem;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.2s;
+  line-height: 1.4;
+}
+.chat-choice-btn:hover {
+  background: #e5e7eb;
+}
